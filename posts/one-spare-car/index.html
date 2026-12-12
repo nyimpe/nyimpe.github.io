@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="통나무를 더 실을까, 목수를 태울까? 산골 열차의 마지막 한 칸으로 마을을 되살리는 방치형 게임을 기획하고, 배차표로 첫 30분을 비교한다.">
+    <title>한 칸 남겨 둬 — 산골 철도 방치형 게임 기획 · nyimpe</title>
+    <link rel="canonical" href="https://nyimpe.github.io/posts/one-spare-car/">
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="ko_KR">
+    <meta property="og:title" content="한 칸 남겨 둬 — 산골 철도 방치형 게임 기획">
+    <meta property="og:description" content="비버 목수 나루를 몇 번째 열차에 태울까? 배차표를 바꿔 가며 솔내역의 첫 30분을 미리 본다.">
+    <meta property="og:url" content="https://nyimpe.github.io/posts/one-spare-car/">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="stylesheet" href="/src/style.css">
+    <link rel="stylesheet" href="./station.css">
+    <script type="module" src="/src/main.js"></script>
+    <script type="module" src="./timetable.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#content">본문으로 이동</a>
+    <header class="site-header">
+      <div class="header-content">
+        <nav lang="en" class="site-nav" aria-label="Main navigation">
+          <a href="/" aria-label="Home" title="Home"><svg aria-hidden="true" focusable="false" width="20" height="20"><use href="/icons/navigation.svg#home"></use></svg></a>
+          <a href="/?category=game" aria-label="Game" title="Game"><svg aria-hidden="true" focusable="false" width="20" height="20"><use href="/icons/navigation.svg#game"></use></svg></a>
+          <a href="/?category=design" aria-label="Game Design" title="Game Design"><svg aria-hidden="true" focusable="false" width="20" height="20"><use href="/icons/navigation.svg#design"></use></svg></a>
+          <a href="/?category=note" aria-label="Note" title="Note"><svg aria-hidden="true" focusable="false" width="20" height="20"><use href="/icons/navigation.svg#writing"></use></svg></a>
+          <a href="/about/" aria-label="About" title="About"><svg aria-hidden="true" focusable="false" width="20" height="20"><use href="/icons/navigation.svg#about"></use></svg></a>
+          <a href="https://github.com/nyimpe" aria-label="GitHub" title="GitHub"><svg aria-hidden="true" focusable="false" width="20" height="20"><use href="/icons/navigation.svg#github"></use></svg></a>
+          <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" hidden>☾</button>
+        </nav>
+        <hr>
+      </div>
+      <img class="site-cat" src="/cat.png" width="88" height="160" alt="주황색과 흰색의 픽셀아트 고양이">
+    </header>
+    <main id="content">
+      <article class="research-post design-post railway">
+        <header class="post-header">
+          <h1>한 칸 남겨 둬 — 산골 철도 방치형 게임 기획</h1>
+          <time datetime="2026-12-12">2026.12.12</time>
+        </header>
+
+        <p>“역장님, 이번에 내려가는 차에 한 칸만 남겨 줄래요?”</p>
+        <p>잣숲역 승강장에 비버 한 마리가 서 있다. 빨간 공구 상자를 든 목수 나루다. 짐칸 넷 중 셋에는 벌써 통나무가 묶였다. 남은 한 칸까지 채우면 오늘 두 번째 열차가 도착할 때 끊어진 다리를 이을 수 있다. 나루를 태우면 딱 한 장이 모자란다.</p>
+        <figure class="book-figure">
+          <img src="./platform.webp" width="1672" height="941" fetchpriority="high" alt="강 건너 나무다리의 한가운데가 끊겼다. 통나무를 가득 실은 열차의 맨 뒤 빈칸 옆에서 비버 목수 나루가 손을 든다.">
+          <figcaption>잣숲역의 첫차. 나루는 큰물에 문을 닫은 솔내역 제재소로 돌아가고 싶어 한다.</figcaption>
+        </figure>
+        <p><strong>《한 칸 남겨 둬》</strong>는 산골 열차의 마지막 한 칸에 무엇을 실을지 정해 마을을 되살리는 1인용 철도 경영 게임이다. 기차는 자리를 비워도 다닌다. 데려온 주민은 그날부터 마을에 살고, 그 사람이 새로 시작한 일 덕분에 다음 기차에 실어 보낼 짐이 달라진다.</p>
+        <p>문서 작업이나 그림을 그리다가 가끔 옆 창을 들여다보는 사람을 떠올렸다. 한 번에 30초에서 2분이면 다음 운행을 맡겨 두도록 설계했다. PC 스팀에서 한 번 구매해 엔딩까지 보는 게임으로 기획했다. 아래 배차표에서는 첫 30분의 규칙을 직접 시험할 수 있다.</p>
+        <nav class="post-toc" aria-label="기획서 목차">
+          <ol>
+            <li><a href="#return">돌아와서 보이는 것</a></li>
+            <li><a href="#schedule">첫 30분 배차해 보기</a></li>
+            <li><a href="#line">다음 역에서 바뀌는 규칙</a></li>
+            <li><a href="#away">창을 닫아 둔 사이</a></li>
+            <li><a href="#evidence">조사에서 가져온 설계</a></li>
+            <li><a href="#test">첫 시제품과 중단 기준</a></li>
+          </ol>
+        </nav>
+
+        <section id="return">
+          <h2>1. 돌아와서 보이는 것</h2>
+          <p>십 분 동안 커피를 내리고 돌아왔다. 강 건너편에는 아직도 우체부가 서 있다. 다리 끝에 매달린 작은 나무 팻말에는 <strong>23/24</strong>가 적혀 있다. 대신 아까까지 꺼져 있던 제재소 창문이 환하다. 노란 모자를 쓴 나루가 나무토막 두 개를 맞붙이고 있다.</p>
+          <p>나루의 공구 상자를 누르면 방금 만든 판자 두 장에 작은 비버 도장이 찍힌다. 그 옆에는 다음 열차가 들어올 때 다리가 이어지는 모습이 점선으로 나타난다. 여기까지 보고 다시 창을 줄여도 된다.</p>
+          <p>통나무만 보낸 사람은 같은 시각에 전혀 다른 마을을 본다. 제재소는 여전히 어둡지만 다리가 이어져 있고, 우체부가 자전거에 첫 편지를 싣고 있다. 이제 목수를 데리러 갈 차례다.</p>
+          <h3>역장이 하는 일</h3>
+          <p>산 위 잣숲역과 계곡의 솔내역 사이에 선로가 한 줄 있다. 열차는 빈 채로 올라가서 짐을 싣고 내려온다. 부서진 곳은 선로 옆의 <strong>보행자용 나무다리</strong>다. 다리를 고쳐야 솔내역 우체부가 강 건너 집들까지 갈 수 있다.</p>
+          <p>플레이어는 승강장에 놓인 승차권을 열차 꼬리의 빈칸에 끼운다. 승객이 내리면 그 칸은 다음 편부터 자동으로 짐을 싣는다. 표를 끼우기 전에는 해당 열차가 운반할 짐과 다리가 이어질 예상 시각을 함께 보여 준다. 출발 전까지 표를 뺐다 끼워도 비용은 없다.</p>
+        </section>
+
+        <section id="schedule">
+          <h2>2. 첫 30분 배차해 보기</h2>
+          <p>첫차를 보내기 전부터 시작한다. 한 번 왕복하는 데 5분, 화차 한 칸의 통나무에서 판자 3장이 나온다. 네 칸을 다 채우면 12장, 나루를 태운 편은 9장이다. 나루가 도착한 <strong>다음 편부터</strong>는 자투리로 두 장을 더 만들어 14장이 된다.</p>
+          <p>판자가 24장 모이면 곧바로 24장을 써서 다리를 놓는다. 다리가 완성된 다음 편부터 우체부는 열차가 돌아올 때마다 편지를 한 통씩 배달한다. 편지 가방은 기관실에 있어 화물칸을 차지하지 않는다.</p>
+          <p><strong>10분 후</strong>로 놓고 나루를 첫차와 3편에 번갈아 태워 보자. 그다음 30분 후의 창고와 우편함을 비교해 보자.</p>
+          <figure class="board working" id="timetable">
+            <figcaption><strong>솔내역 배차표</strong><span>첫 6회 운행 예측</span></figcaption>
+            <div class="options">
+              <label>나루가 탈 열차
+                <select id="pickup">
+                  <option value="1">첫차</option>
+                  <option value="2">2편</option>
+                  <option value="3">3편</option>
+                  <option value="4">4편</option>
+                  <option value="5">5편</option>
+                  <option value="6">6편</option>
+                  <option value="0">화물만 운송</option>
+                </select>
+              </label>
+              <label>마을을 볼 시각
+                <select id="arrival">
+                  <option value="1">5분 후</option>
+                  <option value="2" selected>10분 후</option>
+                  <option value="3">15분 후</option>
+                  <option value="4">20분 후</option>
+                  <option value="5">25분 후</option>
+                  <option value="6">30분 후</option>
+                </select>
+              </label>
+            </div>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 128" role="img" aria-label="석양이 지는 솔내역. 왼편 제재소와 오른편 기와집 마을 사이로 강이 흐르고, 강가에는 목교와 빨간 우편함이 있다." shape-rendering="crispEdges">
+            <defs>
+            <linearGradient id="sn-sky" x2="0" y2="1"><stop stop-color="#e696ad"/><stop offset=".45" stop-color="#ffcb81"/><stop offset="1" stop-color="#fff3bb"/></linearGradient>
+            <linearGradient id="sn-river" x2="0" y2="1"><stop stop-color="#b4dfbe"/><stop offset=".5" stop-color="#4aafad"/><stop offset="1" stop-color="#216a85"/></linearGradient>
+            <pattern id="sn-wave" width="49" height="13" patternUnits="userSpaceOnUse"><path stroke="#a3e0cc" d="M2 4h10m4 0h3m12 6h11M9 12h3"/><path stroke="#317c96" d="M5 7h18m11-5h4"/></pattern>
+            <pattern id="sn-gold" width="34" height="9" patternUnits="userSpaceOnUse"><path stroke="#ffdb87" stroke-width="2" d="M0 3h11m3 0h5m6 4h9M9 7h7"/><path stroke="#fff7cf" d="M9 2h14M1 6h5m15 0h10"/></pattern>
+            <g id="sn-pine">
+            <path fill="#603b3e" d="M-2 0v-18h-4v-3h7v-9h2v17h2v2H2V0Z"/>
+            <path fill="#1e4852" d="M-3-36h5v4h3v4h4v4H4v2h6v3h3v4H6v-2H1v3h-9v2h-7v-5h3v-3h5v-3h-4v-4h4v-3h4Z"/>
+            <path fill="#497354" d="M-3-35h4v4h3v3h-6v2h-7v-2h3v-2h3Zm3 12h6v3h4v2H2v-2h-4v2h-5v3h-6v-3h4v-2h5v-2h4Z"/>
+            <path fill="#c0ac52" d="M-3-36h4v2h-4zm-4 6h4v2h-4zm-4 10h5v2h-5zm12-4h5v2H1z"/>
+            </g>
+            <g id="sn-grove"><use href="#sn-pine" x="4" y="2"/><use href="#sn-pine" x="33" y="4"/><use href="#sn-pine" transform="translate(18 -3) scale(1.27)"/></g>
+            <g id="sn-house">
+            <path fill="#593542" d="M1-3h60v4H1zm5-28h50v28H6z"/>
+            <path fill="#e4a467" d="M9-26h8v20H9zm11 0h22v20H20zm25 0h8v20h-8z"/>
+            <path fill="#99553b" d="M4-26h54v4H4zM7-7h47v3H7z"/>
+            <path fill="#663844" d="M21-22h20v18H21z"/>
+            <path fill="#ffcb70" d="M23-20h7v6h-7zm9 0h7v6h-7zm-9 8h7v6h-7zm9 0h7v6h-7z"/>
+            <path fill="#313359" d="M-4-32h7v-3h5v-4h4v-6h3v2h32v-2h3v6h4v4h5v3h7v-3h2v6h-4v3H-2v-3h-4v-6h2z"/>
+            <path fill="#62669a" d="M1-31l13-10h35l12 10h-6l-8-8h-3l7 8h-5l-4-8h-3l3 8h-5l-1-8h-3v8h-4v-8h-3l-1 8h-5l3-8h-3l-4 8h-5l7-8h-3l-9 8z"/>
+            <path stroke="#fbc784" stroke-width="2" d="M12-44v2h38v-2M-5-34v4h8m56 0h8v-4"/>
+            </g>
+            <g id="sn-log"><path fill="#532e35" d="M2-8h23v2h2v5h-2v2H2V0H0v-6h2z"/><path fill="#b56139" d="M2-7h22v2H2zm1 4h19v2H3z"/><path fill="#f5b75e" d="M21-6h4v5h-4z"/></g>
+            <g id="sn-trestle">
+            <path stroke="#593342" fill="none" stroke-width="4" d="M3 0v27M34 0v27M3 3l31 19M34 3L3 22"/>
+            <path stroke="#ed9e56" d="M5 0v26M36 0v26M4 2l30 18"/>
+            </g>
+            <pattern id="sn-plank" width="8" height="7" patternUnits="userSpaceOnUse"><path fill="#613139" d="M0 0h8v7H0Z"/><path fill="#b46b42" d="M0 0h7v5H0z"/><path stroke="#ffd578" d="M0 1h7"/></pattern>
+            <g id="sn-span">
+            <path fill="#643541" d="M0 0h64v7H0zm0-9h64v3H0zm0-3h4V0H0zm20 0h4V0h-4zm20 0h4V0h-4zm20 0h4V0h-4z"/>
+            <path fill="url(#sn-plank)" d="M0 0h64v7H0z"/>
+            <path stroke="#ffd071" d="M0-9h64M1-12v11m20-11v11m20-11v11m20-11v11"/>
+            </g>
+            </defs>
+            <path fill="url(#sn-sky)" d="M0 0h440v68H0z"/>
+            <path fill="#ffe1a0" d="M38 8h74v2h18v2H61zm104 10h23v-3h14v2h9v3h-46zm85-10h18V5h9V3h9v2h6v2h26v3h-68zM82 23h61v2H82zm148-6h21v1h-21z"/>
+            <path fill="#fff7c0" d="M188 13h10v2h4v3h2v4h2v10h-2v4h-21v-4h-2V21h2v-4h5z"/>
+            <path fill="#bf858c" d="M0 18l57-6 54 15 19-6 49 14 22-5 17 3 34-14 12 4 34-9 41 7 101-8v54H0Z"/>
+            <path fill="#83729a" d="M0 6l58 16 53 6 58 19 21-8 24 2 29-10 12 1 23-14 18-7 29 13 52-21 63-6v72H0Z"/>
+            <path fill="#525f86" d="M0 13l43 8 27-4 31 10 8-2 49 15 46 17 32-11 10 1 33-13 32-4 65-19 64 1v57H0Z"/>
+            <path fill="#65827a" d="M0 31h103l58 19 54 10 54-10 46-20 125-8v49H0Z"/>
+            <path fill="#346060" d="M0 44h141l40 14 26 6h28l44-16 161-5v30H0z"/>
+            <path fill="url(#sn-river)" d="M0 65h440v63H0z"/>
+            <path fill="url(#sn-wave)" d="M0 65h440v63H0z"/>
+            <path fill="url(#sn-gold)" d="M201 65h22l-5 10 7 4-13 12 15 10-26 9 19 5-8 13h-54l28-9-14-6 19-4-4-7 13-7-10-3 10-7-5-4 8-4-6-5 8-2Z"/>
+            <path fill="#3e4a60" d="M0 56h145l33 8 6 7-19 7-5 19-20 11 14 8-30 12H0zm440-22v94H307l-22-9 12-7-15-6-8-21-21-15 49-17z"/>
+            <path fill="#65783d" d="M0 42l111 11 62 10 8 6-26 10 7 15-47 20-115 7zM440 34v69l-135 9-28-19 4-10-26-15 48-16z"/>
+            <path fill="#c9aa56" d="M0 78h146l21 8-8 6H0zm273 6 29-5 138-7v14l-156 6zm10-23 76-13-3 4-87 15z"/>
+            <path fill="#7f7880" d="M123 116l17-20 12 3-10 12 10 4-20 3zm155-23h13l11 13-10 4-9-5zm17 18 30 7-9 7-25-7z"/>
+            <use href="#sn-grove" transform="translate(151 65) scale(.56)"/><use href="#sn-grove" transform="translate(268 64) scale(.65)"/>
+            <use href="#sn-grove" x="107" y="72"/><use href="#sn-grove" x="5" y="63"/><use href="#sn-grove" x="312" y="60"/><use href="#sn-grove" x="392" y="57"/>
+            <use href="#sn-house" transform="translate(289 68) scale(.6)"/>
+            <use href="#sn-house" transform="translate(342 71) scale(.95)"/>
+            <use href="#sn-trestle" x="150" y="87"/><use href="#sn-trestle" x="250" y="87"/>
+            <use href="#sn-span" x="124" y="84"/><use href="#sn-span" x="252" y="84"/>
+            <g id="bridge-deck"><use href="#sn-span" x="188" y="84"/><path fill="none" stroke="#744039" stroke-width="3" d="M185 105l18-14m33 0 17 14"/></g>
+            <path fill="#3a6043" d="M0 95h133v12l-25 21H0zm440-6v39H320l-18-30z"/>
+            <path fill="#cf8b45" d="M0 97h134l-17 11H37L0 121zm333-8 107-5v25l-105-8-24-4z"/>
+            <path fill="#4d3343" d="M55 24h13v31H55zm-2-3h17v6H53z"/>
+            <path fill="#be6348" d="M57 27h8v18h-8zm-3-5h14v2H54z"/>
+            <use href="#sn-house" transform="translate(31 96) scale(1.45 1.24)"/>
+            <path fill="#362f3b" d="M60 67h33v24H60z"/>
+            <path fill="#584853" d="M62 69h13v20H62zm16 0h13v20H78z"/>
+            <g id="mill-light">
+            <path fill="#ffddb3" d="M57 20v-6h4v-3h6V7h7V4h7V1h13v6H84v4H73v4h-7v5z"/>
+            <path fill="#fff1a2" d="M62 69h6v8h-6zm7 0h6v8h-6zm9 0h6v8h-6zm7 0h6v8h-6zM62 79h13v10H62zm16 0h13v10H78z"/>
+            <path fill="#ffd15f" opacity=".7" d="M62 93h29l14 7H50z"/>
+            </g>
+            <use href="#sn-log" x="94" y="105"/><use href="#sn-log" x="99" y="97"/><use href="#sn-log" x="94" y="89"/>
+            <use href="#sn-grove" transform="translate(-15 107) scale(1.3)"/><use href="#sn-grove" transform="translate(408 104) scale(1.48)"/>
+            <path fill="#522d3c" d="M362 89h8v22h-8zm-14-13h4v-4h26v3h4v20h-34z"/>
+            <path fill="#ac323c" d="M350 78h4v-4h22v3h4v16h-30z"/>
+            <path fill="#ed503d" d="M353 76h16v16h-18V78h2z"/>
+            <path fill="#ffac54" d="M353 75h23v2h-23zm0 12h14v2h-14zm11 9h2v13h-2z"/>
+            <path fill="#422535" d="M353 79h14v3h-14z"/>
+            <g id="mail-flag">
+            <path fill="#512a39" d="M373 83V51h22v14h-18v18z"/>
+            <path fill="#ff432e" d="M375 53h18v10h-18z"/>
+            <path fill="#fff6cd" stroke="#793939" stroke-width="2" d="M345 61h23v14h-23z"/>
+            <path fill="none" stroke="#ca744b" stroke-width="2" d="M345 62l12 8 11-8"/>
+            </g>
+            <path fill="#244951" d="M0 118h19v-5h11v6h37v-5h14v4h8v5h19v5H0zm440-9v19h-99v-6h15v-7h11v5h27v-6h9v-5h12v3h14v-3z"/>
+            <path stroke="#ffc255" stroke-width="3" d="M4 112h10m4-4h6m8 8h7m19-4h5m20 5h7m240-7h9m9 6h5m36-2h6m9-7h9m8 4h7"/>
+            </svg>
+            <div role="status" aria-atomic="true">
+              <dl>
+                <div><dt>나무다리</dt><dd data-field="bridge">23 / 24장</dd></div>
+                <div><dt>창고 판자</dt><dd data-field="stock">23장</dd></div>
+                <div><dt>배달한 편지</dt><dd data-field="mail">0통</dd></div>
+              </dl>
+              <p class="log" data-field="entry">첫차로 나루가 도착하고 2편부터 제재소가 가동된다. 다리까지 한 장 남았다.</p>
+            </div>
+          </figure>
+          <p class="note">이 표는 기획 수치로 계산한 예측이다. 다리 건설비만 자동으로 빼고 다른 시설은 짓기 전에 멈춘다. 두 항목을 바꿔도 실제 시간을 기다릴 필요가 없다.</p>
+
+          <h3>나루의 표를 3편에 끼워 두는 이유</h3>
+          <p>첫차에 태우면 처음 두 편의 수확은 9장과 14장이다. 합계 23장. 세 번째 열차가 내려와야 다리가 완성된다. 첫 두 편에 통나무만 채우면 12장씩 두 번, 정확히 24장이 된다. 3편에 나루가 타고 오는 동안 우체부도 첫 배달을 준비한다.</p>
+          <table>
+            <caption>30분 후, 나루의 탑승 순서에 따른 결과</caption>
+            <thead><tr><th scope="col">나루 탑승</th><th scope="col">다리 완공</th><th scope="col">남은 판자</th><th scope="col">배달</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">첫차</th><td>15분</td><td>55장</td><td>3통</td></tr>
+              <tr><th scope="row">3편</th><td>10분</td><td>51장</td><td>4통</td></tr>
+              <tr><th scope="row">탑승 보류</th><td>10분</td><td>48장</td><td>4통</td></tr>
+            </tbody>
+          </table>
+          <p>편지를 세 통 배달하면 강 건너 주민들이 우체국을 지어 달라고 청원한다. 건축비는 판자 51장. 첫차와 3편 모두 30분에 우체국을 열 수 있지만 이어서 할 일이 다르다.</p>
+          <ul class="reading">
+            <li><strong>첫차로 온 나루</strong>는 남은 판자 4장으로 하역대를 만든다. 이제 한 번에 두 편의 화물 예약을 걸 수 있다. 승차권 예약과 별개로 다음 편의 짐을 미리 쌓아 둔다.</li>
+            <li><strong>3편으로 온 나루</strong>는 창고를 다 비운다. 대신 네 번째 배달을 마친 우체부가 풍차 언덕으로 가는 약도를 가져왔다. 다음 손님에게 당장 초대장을 보낼 수 있다.</li>
+          </ul>
+          <p>5분만 더 지나면 양쪽 모두 두 시설을 갖추고 약도도 받을 수 있다. 오래 남는 건 우체국 벽에 걸리는 첫 엽서다. 나루가 다리보다 먼저 왔다면 엽서에는 <strong>마지막 판자에 도장을 찍는 나루</strong>가, 다리가 먼저 이어졌다면 <strong>승강장에서 나루에게 첫 편지를 건네는 우체부</strong>가 그려진다.</p>
+          <p>2편에 태우면 첫차보다 판자만 두 장 줄어든다. 그래서 실제 게임의 첫 화면에서는 ‘지금 태우기’와 ‘다리를 놓고 태우기’ 두 가지 예약 중 하나를 고른다. 위 표에서는 다른 순서도 실험할 수 있게 열어 두었다.</p>
+        </section>
+
+        <section id="line">
+          <h2>3. 다음 역에서 바뀌는 규칙</h2>
+          <p>목수를 데려오는 타이밍만 바꾸다 보면 두 번째 마을부터는 계산이 금방 끝난다. 다음 장에서는 승객이 내리고 난 뒤에도 마지막 한 칸을 계속 고민하게 만든다.</p>
+          <h3>풍차 언덕에서 빵 냄새가 나려면</h3>
+          <p>약도를 받으면 산 위 풍차에서 잣숲역으로 밀가루가 들어온다. 초대장을 받은 다람쥐 제빵사 보리가 방앗간 앞에서 기다린다. 첫 빵집을 열려면 <strong>보리, 밀가루 한 포대, 판자 36장</strong>이 필요하다.</p>
+          <p>나루가 제재소에 있으면 앞의 세 칸에서 판자 9장과 자투리 두 장이 나온다. 꼬리 칸에 통나무를 실으면 총 14장, 밀가루를 싣거나 보리를 태우면 총 11장이다. 빈 창고에서 출발해 보리 한 번, 밀가루 한 번, 통나무 한 번을 보내면 11 + 11 + 14 = 36. 세 번 왕복한 뒤 오븐에 불이 붙는다.</p>
+          <p>보리는 빵집을 열 때 들여온 밀가루 한 포대로 빵 세 개를 굽는다. 이제 열차가 돌아올 때마다 인부들이 빵 한 개와 판자 12장으로 선로 한 구간을 고친다. 재료가 모자라면 다음 편까지 기다린다. 매번 밀가루를 보내면 빵이 남고 공사에 쓸 나무가 늦게 온다.</p>
+          <p>어느 날 빵이 바닥나서 밀가루를 실어 보냈더니 배차표 옆에 작은 도장이 나타난다. 도장을 누르면 <strong>‘빵이 떨어지면 밀가루, 남아 있으면 통나무’</strong>라는 규칙이 저장된다. 직접 해결한 일을 이제부터 열차에 맡길 수 있다.</p>
+
+          <h3>한 칸의 주인이 바뀌는 세 구간</h3>
+          <table class="chapter">
+            <caption>한 판의 진행 목표. 시간은 최초 기획 가정이다.</caption>
+            <thead><tr><th scope="col">구간</th><th scope="col">새로 맡는 일과 완공 후의 변화</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">솔내역<br>첫 30분</th><td>목수의 귀향과 보행교 복구 순서를 정한다. 우체국을 열면 빈 승강장에 주민이 한 명씩 찾아온다.</td></tr>
+              <tr><th scope="row">풍차 언덕<br>30분~2시간</th><td>보리의 빵집을 열고 인부들에게 빵과 판자를 보낸다. 선로 열두 구간을 고치면 산 너머 밤나루까지 철길이 이어진다.</td></tr>
+              <tr><th scope="row">밤나루<br>2~4시간</th><td>기차 한 대를 두 노선이 나눠 쓴다. 잣숲에서 자재를 가져올 차례와 밤나루에 등불과 손님을 데려갈 차례를 엮어 축제 열차를 준비한다.</td></tr>
+            </tbody>
+          </table>
+          <p>밤나루행 열차를 보내면 그 5분 동안은 잣숲에서 통나무를 가져올 수 없다. 밤나루행 앞 세 칸은 축제 장비를 나른다. 마지막 칸에는 등불 한 세트를 싣거나 한 가족을 태운다. 판자 12장으로 등불 한 세트를 만들어 강변에 걸면 한 가족이 머물 자리가 생긴다. 여덟 자리에 불을 밝히고 여덟 가족을 데려다주면 축제 준비가 끝난다.</p>
+          <p>미리 등불을 모두 걸어 두면 마지막 여덟 편을 손님만 태워 내보낼 수 있다. 한 집씩 불을 밝히고 곧바로 가족을 데려다주면 먼저 온 아이들이 물에 종이배를 띄우는 모습을 본다. 엽서에는 각각 ‘손님을 기다리는 여덟 등불’과 ‘첫 종이배’가 남는다. 시간표에는 다음 세 편의 목적지와 짐이 보여서 빈자리가 없을 때 순서를 바꿀 수 있다.</p>
+          <p>첫 엔딩까지 누적 운행 4시간 안팎을 목표로 한다. 플레이어가 마지막 축제 열차의 출발 종을 울리면, 나루가 승강장으로 걸어 나와 역장에게 표를 한 장 건넨다.</p>
+          <figure class="book-figure">
+            <img src="./festival.webp" width="1672" height="941" loading="lazy" alt="복구된 다리에 연등이 켜지고 마을 손님들이 건넌다. 나루가 객차 문 앞에서 역장에게 하트가 찍힌 표를 내민다.">
+            <figcaption>“역장님, 오늘은 제가 한 칸 남겨 뒀어요.”</figcaption>
+          </figure>
+          <p>엔딩 후에는 완성된 마을을 켜 두고 기차를 구경할 수 있다. 다른 엽서가 궁금하면 역무일지에서 해당 구간의 첫날로 돌아가 별도로 배차한다. 새로 얻은 엽서만 본편에 가져오고, 복구한 마을과 주민들은 그대로 둔다.</p>
+          <details>
+            <summary>축제 준비에 3시간 35분이 걸리는 배차 예시</summary>
+            <p>나루를 3편에 태우고 하역대 건설을 미룬다. 30분에 우체국을 열고, 세 번 더 다녀와 45분에 빵집을 연다. 선로 공사 중에는 통나무 아홉 번과 밀가루 세 번을 실어 판자 159장을 얻는다. 12구간에 144장을 쓰면 15장이 남는다. 여기까지 1시간 45분이다.</p>
+            <p>등불 여덟 세트에 필요한 96장까지 81장이 부족하다. 잣숲을 여섯 번 더 다녀와 84장을 얻고 밤나루로 등불 여덟 번, 가족 여덟 번을 보낸다. 총 22회에 110분이 걸린다. 매번 바로 다음 편에 필요한 짐을 싣고 시설을 즉시 열었다고 가정한 계산이다.</p>
+          </details>
+        </section>
+
+        <section id="away">
+          <h2>4. 창을 닫아 둔 사이</h2>
+          <p>작은 창에서는 열차 꼬리와 강 양쪽만 보인다. 제재소 굴뚝에서 피어나는 연기, 우편함의 깃발, 다리를 건너는 자전거가 현재 상태를 알려 준다. 창을 펼치면 배차표가 열린다. 예약할 수 있는 편수는 처음 한 편에서 하역대를 지으면 두 편, 밤나루까지 철길을 이으면 세 편으로 늘어난다. 일을 하다 흘끗 보는 사람에게는 알림을 띄우지 않는다.</p>
+          <p>저장할 때는 마지막 도착 시각, 운행 중인 열차와 예약, 재고를 함께 남긴다. 다시 열면 남은 운행 시간부터 이어서 5분마다 같은 순서로 정산한다. 12분을 비웠다면 두 편을 처리하고, 다음 편은 3분 뒤에 온다. 이 예시는 출발 직후 창을 닫았을 때다.</p>
+          <p>운행 도중 자리를 비워도 예약한 승객은 내리고, 다리는 완성되며, 편지는 계속 배달된다. 수동 선택을 기다리는 동안에는 마지막으로 저장한 반복 규칙을 따른다. 규칙이 비었거나 싣기로 한 짐이 없으면 기본 목재 운송으로 돌아간다. 기다리는 승객은 표가 생길 때까지 떠나지 않는다.</p>
+          <p>시제품의 오프라인 정산은 한 번에 8시간, 최대 96편으로 잡는다. 복귀하면 새로 생긴 변화 한 가지부터 보여 준다. 다리를 처음 건넌 우체부의 모습은 역무일지에서 다시 볼 수 있고, 축제 열차는 출발 종을 울릴 때까지 기다린다.</p>
+        </section>
+
+        <section id="evidence">
+          <h2>5. 조사에서 가져온 설계</h2>
+          <p><a href="/posts/idle-game-market/#design">시장 조사 글 마지막의 광산</a>에는 쌓인 광석과 빈 대장간이 있었다. 짐꾼 한 명을 어디에 놓을지 고민하게 하는 장면이었다. 이번에는 그 짐꾼에게 집과 이름을 줬다. 목수를 고른 사람이 내일도 그 목수의 창문부터 찾아보는지가 궁금했다.</p>
+          <ul class="reading">
+            <li><a href="/posts/idle-games-by-year/#y2016">Idle Miner Tycoon</a>에서는 광석 더미가 병목을 알려 준다. 솔내역에서는 다리의 빈 자리와 제재소 창문을 한 화면에 놓는다. 두 곳이 따로 보이면 판자 한 장을 더 얻을 방법을 떠올리기 어렵다.</li>
+            <li><a href="/posts/idle-games-by-year/#y2020">IdleOn</a>의 여러 캐릭터는 각자 일하고 재료를 나눈다. 나루가 늘려 준 판자 생산량은 보리가 빵집을 열 때도 그대로 쓰인다.</li>
+            <li><a href="/posts/idle-games-by-year/#y2021">고양이와 스프</a>에서 모자를 씌운 고양이를 다시 찾듯, 멀리서도 노란 모자만 보면 나루를 알아볼 수 있게 한다. 비버 도장은 그가 실제로 어느 판자에 손을 댔는지 알려 준다.</li>
+            <li><a href="/posts/idle-games-by-year/#y2024">Rusty’s Retirement</a>가 일하는 사람의 집중을 위해 성장 속도를 늦춘 것처럼, 이 게임도 자주 열어 봐야 하는 이유를 줄인다. 예약과 조건부 운행을 얻으면 아예 창을 닫아도 같은 일을 시킬 수 있다.</li>
+            <li><a href="/posts/idle-games-by-year/#y2025">Cast n Chill</a>이 전설 물고기의 입질을 직접 낚시하는 사람에게 남겨 둔 사례를 참고했다. 복구 공사는 알아서 끝나도 마지막에 객차를 출발시키는 종은 역장이 직접 울린다.</li>
+          </ul>
+
+          <h3>작은 팀이 어디까지 만들까</h3>
+          <p>이전 글에서 본 <a href="/posts/idle-game-market/#acquisition">2025년 전 세계 방치형 RPG의 광고 설치당 비용</a>은 3.19달러였다. 한두 명이 시작하는 이번 기획에서는 광고로 많은 이용자를 모으고 매주 행사를 여는 부담을 피하고 싶다. 스팀에서 무료 체험판과 <strong>6.99달러 일회 구매</strong>를 첫 가설로 둔다. 출석 보상, 광고 시청, 시간 단축 상품은 넣지 않는다.</p>
+          <p><a href="/posts/idle-game-market/#steam">스팀 유료 인디 방치형 게임 882편의 첫해 추정 매출 중앙값</a>은 수수료 차감 전 509달러였다. 가격을 정했다고 팔릴 근거가 생긴 건 아니다. 첫 마을에서 반응을 확인한 뒤에 풍차와 밤나루의 그림을 그린다.</p>
+          <p><a href="/posts/idle-games-by-year/#y2026">Hearth and Hamlet의 건물 배치에 관한 이용자 반응</a>도 떠올렸다. 상점 영상 첫 10초에는 승차권을 마지막 칸에 넣는 손, 한 장 모자란 다리, 제재소에 켜지는 불을 차례로 보여 준다. 선로와 건물 위치는 정해져 있고, 플레이어가 바꾸는 것은 열차의 짐과 시간표다.</p>
+        </section>
+
+        <section id="test">
+          <h2>6. 첫 시제품과 중단 기준</h2>
+          <p><strong>“다리가 한 편 늦게 놓인다는 걸 알아도 나루를 첫차에 태울까?”</strong> 이 질문부터 시험한다. 강 하나와 역 두 곳, 열차 한 대, 나루와 우체부만 만든다. 첫 여섯 편을 운행하고 우체국 벽에 첫 엽서를 거는 장면에서 체험판이 끝난다.</p>
+          <ol class="reading">
+            <li><strong>설명 없이 읽어 보기.</strong> 처음 보는 사람 8명에게 각각 20초 동안 승강장을 보여 준다. 6명 이상이 마지막 칸을 스스로 찾고 통나무와 나루 중 하나를 고르면 다음 단계로 간다. 실패하면 승차권을 짐칸 바로 옆으로 옮겨 다시 본다.</li>
+            <li><strong>결과를 알아차리는지 보기.</strong> 왕복을 30초로 줄여 두 선택을 모두 보여 준다. 네 명은 나루가 먼저, 네 명은 다리가 먼저다. 6명 이상이 다리 완공이 늦어지는 이유와 제재소의 이득을 자기 말로 설명하는지 살핀다. 다시 고를 때 8명 전부 같은 표를 끊으면 두 보상의 차이를 조정한다.</li>
+            <li><strong>실제로 기다려 보기.</strong> 원래 속도인 5분으로 되돌려 30분 동안 각자 다른 일을 해도 된다고 알린다. 알림 없이 4명 이상이 스스로 창을 다시 열고, 어떤 변화를 보러 왔는지 이야기하는지 기록한다. 결과가 궁금해 돌아오는 사람이 기준에 못 미치면 새 역 제작을 보류한다.</li>
+          </ol>
+          <p class="note">인원수와 기준은 다음 제작 단계를 정하기 위한 제안이다. 실제 이용자 실험은 아직 하지 않았다. 이 글의 배차표에서는 첫 여섯 편의 자원 계산과 풍경 변화만 시험할 수 있다.</p>
+          <p>테스트를 마치고 “판자가 몇 장 남았어요?”라고 묻기 전에 잠깐 기다려 보고 싶다. 누군가 먼저 “그래서 저 비버는 집에 잘 들어갔어요?”라고 묻는다면 다음 역을 그릴 이유가 생긴다.</p>
+        </section>
+
+        <p class="image-credit">첫차와 축제 열차 그림은 기획을 위해 AI로 만든 콘셉트 삽화다. 배차표의 강변 풍경은 운행 결과에 맞춰 바뀌는 SVG로 그렸다.</p>
+        <p class="post-back"><a href="/">← 모든 포스트</a></p>
+      </article>
+    </main>
+    <footer class="site-footer">Small things, made and remade. <a href="https://github.com/nyimpe/nyimpe.github.io">Source code</a></footer>
+  </body>
+</html>
