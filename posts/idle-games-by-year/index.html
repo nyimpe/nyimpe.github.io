@@ -17,6 +17,22 @@
     <style>
       .idle-history .book-figure { margin: 1.5em 0; }
       .idle-history .book-figure img { width: 100%; border: 0; }
+      .idle-history .game-shot { margin: 1.25em auto; }
+      .idle-history .game-shot .enlarge { display: block; cursor: zoom-in; }
+      .idle-history .game-shot img { display: block; width: 100%; height: auto; outline: 1px solid var(--soft-border); }
+      .idle-history .compact { max-width: 35rem; }
+      .idle-history .game-shot figcaption { margin-top: .6em; text-align: center; color: var(--muted); font-size: .8125em; }
+      .idle-history .game-shot figcaption a { display: inline-block; }
+      .idle-history .portrait .game-shot { max-width: 18rem; }
+      @media (min-width: 700px) {
+        .idle-history .portrait { display: grid; grid-template-columns: 30% minmax(0, 1fr); gap: 1.75em; align-items: center; }
+        .idle-history .portrait .game-shot { margin: 0; }
+        .idle-history .paired { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: .75em; }
+        .idle-history .paired figcaption { grid-column: 1 / -1; }
+      }
+      @media (max-width: 699px) {
+        .idle-history .paired .enlarge + .enlarge { margin-top: .65em; }
+      }
       .idle-history .book-figure figcaption, .idle-history .record { color: var(--muted); font-size: .85em; }
       .idle-history .post-toc ul { columns: 2; column-gap: 1.5em; margin: 0; padding: 0; list-style: none; font-size: .9em; }
       .idle-history .post-toc li { break-inside: avoid; }
@@ -58,9 +74,11 @@
         <p>《쿠키 클리커》를 시작하면 쿠키를 조금이라도 빨리 굽고 싶어진다. 11년 뒤 나온 《Rusty’s Retirement》에는 작물이 자라는 속도를 일부러 늦추는 버튼이 있다. 둘 다 방치형인데, 한쪽에서 애써 올린 속도를 다른 쪽에서는 왜 낮출까?</p>
         <figure class="book-figure">
           <img src="./cookies.webp" width="1672" height="941" fetchpriority="high" alt="커다란 마우스를 누르는 제빵사 옆으로 화덕에서 갓 나온 쿠키가 운반대를 타고 마차까지 이어진다.">
+          <figcaption>AI 삽화 · 클릭 한 번에서 시작한 쿠키 공장</figcaption>
         </figure>
         <p>웹과 모바일, PC에서 인기를 얻은 18편을 골라 <strong>게임이 알아서 하는 일과 사람이 직접 결정하는 일</strong>을 살폈다. 2013년부터 2026년까지 해마다 한두 편씩, 웹 공개나 정식 출시를 기준으로 묶었다. 여러 지역에서 순차적으로 나온 작품은 본문에 기준을 적었다.</p>
         <p class="record">공개된 흥행 기록이 있고 플레이 방식에 뚜렷한 차이가 있는 작품을 골랐다. 다운로드, 판매량, 이용자 수, 결제액은 집계 기간과 단위가 달라 작품 간 순위를 매기지 않았다. 스토어 수치는 2026년 12월 12일에 확인했다. 시장 규모와 광고비는 <a href="/posts/idle-game-market/">앞 글에서 따로 다뤘다.</a></p>
+        <p class="record">게임 화면을 누르면 새 탭에서 크게 볼 수 있다. 일부 화면은 출시 후 업데이트된 버전이며, 각 화면 아래에 출처를 표시했다.</p>
         <nav class="post-toc" aria-label="출시 연도별 작품 바로가기">
           <ul>
             <li><a href="#y2013"><span>2013</span>쿠키 클리커</a></li>
@@ -82,6 +100,12 @@
 
         <section id="y2013">
           <h2>2013년 · 쿠키 클리커</h2>
+          <figure class="game-shot">
+            <a class="enlarge" href="/screenshots/idle-games-by-year/cookie-clicker.webp" target="_blank" rel="noopener" title="쿠키 클리커 화면 크게 보기 (새 탭)">
+              <img src="/screenshots/idle-games-by-year/cookie-clicker.webp" width="1600" height="825" loading="lazy" decoding="async" alt="큰 쿠키를 커서가 빙 둘러싸고, 오른쪽 상점에는 할머니와 농장, 광산, 공장의 가격이 표시된다.">
+            </a>
+            <figcaption>큰 쿠키를 둘러싼 커서와 오른쪽의 생산 시설 상점 · <a href="https://store.steampowered.com/app/1454400/Cookie_Clicker/?l=koreana">스팀</a></figcaption>
+          </figure>
           <p>처음에는 큰 쿠키를 한 번 누르면 쿠키 한 개가 생긴다. 그렇게 모은 쿠키로 커서를 사서 손을 떼 본다. 숫자가 혼자 올라간다. 다음에는 할머니를 고용하고 농장과 공장을 산다.</p>
           <p>첫 커서를 사는 순간, 쿠키의 값어치가 달라진다. 지금 가진 쿠키 100개를 써서 초당 한 개를 더 굽는다고 가정해 보자. 100초 뒤면 본전을 찾는다. 이제 같은 100개를 쥔 사람도 탭을 닫기 전까지 얼마나 기다릴 생각인지에 따라 다른 결정을 내린다.</p>
           <p class="record">2013년 웹 공개. 2021년 9월 스팀판 출시 당시 퍼블리셔가 밝힌 웹판 하루 평균 활성 이용자는 400만 명이었다. <a href="https://www.gamespress.com/Hit-Web-Game-Cookie-Clicker-Releases-Today-on-Steam-After-8-Years-of-D">플레이사우루스 발표</a></p>
@@ -89,6 +113,12 @@
 
         <section id="y2014">
           <h2>2014년 · 클리커 히어로즈</h2>
+          <figure class="game-shot">
+            <a class="enlarge" href="/screenshots/idle-games-by-year/clicker-heroes.webp" target="_blank" rel="noopener" title="클리커 히어로즈 화면 크게 보기 (새 탭)">
+              <img src="/screenshots/idle-games-by-year/clicker-heroes.webp" width="1600" height="900" loading="lazy" decoding="async" alt="오른쪽에서 전갈 보스와 싸우는 동안 왼쪽에는 영웅별 레벨업과 고용 비용이 금화로 표시된다.">
+            </a>
+            <figcaption>보스전 중에도 금화로 영웅을 고용하거나 레벨을 올릴 수 있다. · <a href="https://store.steampowered.com/app/363970/Clicker_Heroes/?l=koreana">스팀</a></figcaption>
+          </figure>
           <p>몬스터를 눌러 금화를 벌고 영웅을 고용한다. 처음엔 내가 때린 만큼 적의 체력이 줄지만, 영웅이 자라면 손을 놓아도 몬스터가 쓰러진다. 그러다 다음 한 마리를 잡는 데 한참이 걸리는 구간이 온다.</p>
           <p>여기서 <strong>승천</strong>을 택하면 쌓아 온 영웅 레벨을 내려놓고 영웅의 영혼을 챙겨 다시 출발한다. 지난번에 한참 걸렸던 구간이 순식간에 지나간다. 같은 적을 다시 만나야 내가 얼마나 빨라졌는지 체감할 수 있다. 관건은 이번 판에서 보스를 하나 더 잡고 떠날지, 지금 돌아갈지다.</p>
           <p class="record">2014년 8월 콩그리게이트 공개. 이듬해 8월 미국 아이폰 앱스토어에서 RPG 다운로드 1위, 게임 전체 3위를 기록했다. <a href="https://www.kongregate.com/en/games/playsaurus/clicker-heroes">웹판 기록</a> · <a href="https://www.prnewswire.com/news-releases/clicker-heroes-the-smash-hit-steam-and-web-game-launches-on-ios-and-android-courtesy-of-r2games-300134606.html">모바일 퍼블리셔 발표</a></p>
@@ -97,9 +127,25 @@
         <section id="y2015">
           <h2>2015년 · 내가 화면을 얼마나 자주 누를까</h2>
           <h3>거지 키우기</h3>
-          <p>사장거지를 키우면 한 번 누를 때 받는 돈이 늘고, 아르바이트생을 고용하면 가만히 있어도 돈이 들어온다. 지하철에서 두 정거장 동안 계속 화면을 누를 사람과 출근해서 휴대폰을 내려놓을 사람이 같은 돈을 다르게 쓴다. 두 업그레이드의 차이를 자기 생활에 대입해 바로 계산할 수 있다.</p>
-          <p class="record">2015년 출시. 마나바바 대표는 2025년 인터뷰에서 안드로이드 다운로드 1,000만 건을 달성했다고 밝혔다. <a href="https://toss.im/apps-in-toss/blog/manababa">개발자 인터뷰</a> · <a href="https://play.google.com/store/apps/details?hl=ko&amp;id=com.manababa.BeggarKing">구글 플레이</a></p>
+          <div class="portrait">
+            <figure class="game-shot">
+              <a class="enlarge" href="/screenshots/idle-games-by-year/beggar-king.webp" target="_blank" rel="noopener" title="거지 키우기 화면 크게 보기 (새 탭)">
+                <img src="/screenshots/idle-games-by-year/beggar-king.webp" width="400" height="711" loading="lazy" decoding="async" alt="거지 키우기에서 클릭당 수입과 초당 수입이 위에 표시되고, 캐릭터 아래에 거지파워와 알바고용 메뉴가 나란히 있다.">
+              </a>
+              <figcaption>클릭당 수입과 초당 수입 · <a href="https://gamejay.net/812">제이의 재미놀이터</a></figcaption>
+            </figure>
+            <div>
+              <p>사장거지를 키우면 한 번 누를 때 받는 돈이 늘고, 아르바이트생을 고용하면 가만히 있어도 돈이 들어온다. 지하철에서 두 정거장 동안 계속 화면을 누를 사람과 출근해서 휴대폰을 내려놓을 사람이 같은 돈을 다르게 쓴다. 두 업그레이드의 차이를 자기 생활에 대입해 바로 계산할 수 있다.</p>
+              <p class="record">2015년 출시. 마나바바 대표는 2025년 인터뷰에서 안드로이드 다운로드 1,000만 건을 달성했다고 밝혔다. <a href="https://toss.im/apps-in-toss/blog/manababa">개발자 인터뷰</a> · <a href="https://play.google.com/store/apps/details?hl=ko&amp;id=com.manababa.BeggarKing">구글 플레이</a></p>
+            </div>
+          </div>
           <h3>Realm Grinder</h3>
+          <figure class="game-shot">
+            <a class="enlarge" href="/screenshots/idle-games-by-year/realm-grinder.webp" target="_blank" rel="noopener" title="Realm Grinder 화면 크게 보기 (새 탭)">
+              <img src="/screenshots/idle-games-by-year/realm-grinder.webp" width="974" height="638" loading="lazy" decoding="async" alt="왕국 지도 옆에 동맹에 따라 달라지는 주문과 마나 소모량, 건물별 보유 수가 표시된다.">
+            </a>
+            <figcaption>왕국 오른쪽에 주문별 마나 비용과 건물 수가 나란히 뜬다. · <a href="https://store.steampowered.com/app/610080/Realm_Grinder/?l=koreana">스팀</a></figcaption>
+          </figure>
           <p>왕국의 편을 정하고 한 세력과 동맹을 맺는다. 세력마다 주문과 생산 보너스가 달라 어떤 동맹은 자주 클릭할 때, 어떤 동맹은 오래 자리를 비울 때 유리하다. 왕위에서 물러나면 다음 판에 동맹을 바꿀 수 있다.</p>
           <p>《거지 키우기》에서는 둘 다 조금씩 사도 된다. 여기서는 한 판을 시작할 때 오늘의 플레이 방식에 맞는 세력을 골라야 한다. 다음 판에 돌아올 이유도 하나 더 생긴다. 이번에 포기한 세력의 주문이 궁금해진다.</p>
           <p class="record">2015년 콩그리게이트 공개 후 2주 만에 플레이 100만 회를 넘겼다. <a href="https://www.divinegames.it/about">개발사 연혁</a> · <a href="https://www.kongregate.com/en/games/divinegames/realm-grinder">동맹과 퇴위 규칙</a></p>
@@ -107,13 +153,29 @@
 
         <section id="y2016">
           <h2>2016년 · Idle Miner Tycoon</h2>
-          <p>광부가 광석을 캐고, 승강기가 지상으로 올리고, 운반원이 창고까지 나른다. 구간마다 관리자를 고용하면 일을 알아서 한다. 그런데도 돈이 좀처럼 늘지 않을 때는 광석이 쌓이는 자리를 보면 된다.</p>
-          <p>갱도 입구에 광석이 넘치는데 승강기가 매번 가득 차서 올라간다면 광부를 더 고용해도 대부분의 광석은 지하에 남는다. 승강기를 키우고 나면 이번에는 지상에 광석이 쌓일 수 있다. <strong>어디에서 일이 밀리는지</strong>를 일꾼의 움직임으로 읽게 해 놓았다.</p>
-          <p class="record">2016년 출시. 개발사 집계로 2026년 전 세계 누적 다운로드 2억 8,000만 건을 돌파했다. <a href="https://www.kolibrigames.com/story/">콜리브리 연혁</a> · <a href="https://www.kolibrigames.com/blog/lets-dig-in/">개발사의 광산 운영 가이드</a></p>
+          <div class="portrait">
+            <figure class="game-shot">
+              <a class="enlarge" href="/screenshots/idle-games-by-year/idle-miner.webp" target="_blank" rel="noopener" title="Idle Miner Tycoon 화면 크게 보기 (새 탭)">
+                <img src="/screenshots/idle-games-by-year/idle-miner.webp" width="602" height="1049" loading="lazy" decoding="async" alt="Idle Miner Tycoon에서 갱도의 광부와 왼쪽 승강기, 지상의 운반원과 창고가 한 화면에 보인다.">
+              </a>
+              <figcaption>갱도에서 승강기를 거쳐 창고로 이어지는 운반 경로 · <a href="https://www.bluestacks.com/blog/game-guides/idle-miner-tycoon/idt-beginner-guide-en.html">블루스택</a></figcaption>
+            </figure>
+            <div>
+              <p>광부가 광석을 캐고, 승강기가 지상으로 올리고, 운반원이 창고까지 나른다. 구간마다 관리자를 고용하면 일을 알아서 한다. 그런데도 돈이 좀처럼 늘지 않을 때는 광석이 쌓이는 자리를 보면 된다.</p>
+              <p>갱도 입구에 광석이 넘치는데 승강기가 매번 가득 차서 올라간다면 광부를 더 고용해도 대부분의 광석은 지하에 남는다. 승강기를 키우고 나면 이번에는 지상에 광석이 쌓일 수 있다. <strong>어디에서 일이 밀리는지</strong>를 일꾼의 움직임으로 읽게 해 놓았다.</p>
+              <p class="record">2016년 출시. 개발사 집계로 2026년 전 세계 누적 다운로드 2억 8,000만 건을 돌파했다. <a href="https://www.kolibrigames.com/story/">콜리브리 연혁</a> · <a href="https://www.kolibrigames.com/blog/lets-dig-in/">개발사의 광산 운영 가이드</a></p>
+            </div>
+          </div>
         </section>
 
         <section id="y2017">
           <h2>2017년 · Universal Paperclips</h2>
+          <figure class="game-shot compact">
+            <a class="enlarge" href="/screenshots/idle-games-by-year/paperclips.webp" target="_blank" rel="noopener" title="Universal Paperclips 화면 크게 보기 (새 탭)">
+              <img src="/screenshots/idle-games-by-year/paperclips.webp" width="1164" height="1196" loading="lazy" decoding="async" alt="클립 2,317개를 만든 시점에 가격과 재고, 자동 생산기 두 대, 오른쪽에는 새로 열린 프로젝트 세 가지가 표시된다.">
+            </a>
+            <figcaption>자동 생산기 두 대의 합계 생산량은 초당 클립 두 개다. · <a href="https://www.decisionproblem.com/paperclips/index2.html">공식 웹판 직접 캡처</a></figcaption>
+          </figure>
           <p>클립을 만드는 인공지능이 된다. 처음에는 철사를 사고 클립을 만들어 판다. 재고가 쌓이면 가격을 낮춘다. 너무 잘 팔려서 철사가 바닥나면 가격을 조금 올리고 다음 철사를 살 돈을 모은다. 흰 화면에 숫자와 버튼 몇 개가 전부다.</p>
           <p>철사를 사들이고 클립을 만드는 작업까지 자동화하면 훨씬 큰 규모의 일이 열린다. 새로 생긴 버튼을 하나씩 누르다 보면 처음에는 그럴듯했던 ‘클립을 최대한 많이 만든다’는 목표가 점점 이상해진다. 플레이어가 그 목표를 너무 성실하게 수행한 결과가 이 게임의 줄거리다.</p>
           <p class="record">2017년 웹 공개 직후 하루 수십만 명이 몰려 서버가 멈추기도 했다. <a href="https://www.newyorker.com/culture/culture-desk/the-unexpected-philosophical-depths-of-the-clicker-game-universal-paperclips">뉴요커의 개발자 취재</a> · <a href="https://www.decisionproblem.com/paperclips/index2.html">웹판</a></p>
@@ -121,13 +183,29 @@
 
         <section id="y2018">
           <h2>2018년 · Idle Apocalypse</h2>
-          <p>탑을 지하와 지상으로 한 층씩 늘리며 괴물을 만들고 자원을 모은다. 그렇게 공들여 키운 탑에서 신을 불러내 종말을 일으킨다. 다음 탑을 더 높이 올릴 수 있게 해 주는 주문은 이때 열린다.</p>
-          <p>《클리커 히어로즈》에서 승천을 미루는 이유는 보스를 한 마리 더 잡을 수 있을 것 같아서다. 이 게임에서는 직접 키운 탑을 한 층만 더 올려 보고 싶어서 망설인다. 초기화할 때 사라질 것을 한 화면에서 훑어볼 수 있으니, 종말을 일으키는 버튼 하나에도 제법 아쉬움이 실린다.</p>
-          <p class="record">2018년 구글 플레이 출시. 같은 스토어에서 다운로드 100만 건을 넘겼다. <a href="https://www.appbrain.com/app/idle-apocalypse/com.grumpyrhinogames.idleapocalypse">출시 기록</a> · <a href="https://play.google.com/store/apps/details?hl=en&amp;id=com.grumpyrhinogames.idleapocalypse">구글 플레이</a></p>
+          <div class="portrait">
+            <figure class="game-shot">
+              <a class="enlarge" href="/screenshots/idle-games-by-year/idle-apocalypse.webp" target="_blank" rel="noopener" title="Idle Apocalypse 화면 크게 보기 (새 탭)">
+                <img src="/screenshots/idle-games-by-year/idle-apocalypse.webp" width="810" height="1440" loading="lazy" decoding="async" alt="Idle Apocalypse에서 탑의 여러 층과 층 이동 화살표, 괴물 생산에 필요한 재료와 진행 막대가 보인다.">
+              </a>
+              <figcaption>탑의 층별 시설과 괴물 생산 비용 · <a href="https://play.google.com/store/apps/details?hl=en&amp;id=com.grumpyrhinogames.idleapocalypse">구글 플레이</a></figcaption>
+            </figure>
+            <div>
+              <p>탑을 지하와 지상으로 한 층씩 늘리며 괴물을 만들고 자원을 모은다. 그렇게 공들여 키운 탑에서 신을 불러내 종말을 일으킨다. 다음 탑을 더 높이 올릴 수 있게 해 주는 주문은 이때 열린다.</p>
+              <p>《클리커 히어로즈》에서 승천을 미루는 이유는 보스를 한 마리 더 잡을 수 있을 것 같아서다. 이 게임에서는 직접 키운 탑을 한 층만 더 올려 보고 싶어서 망설인다. 초기화할 때 사라질 것을 한 화면에서 훑어볼 수 있으니, 종말을 일으키는 버튼 하나에도 제법 아쉬움이 실린다.</p>
+              <p class="record">2018년 구글 플레이 출시. 같은 스토어에서 다운로드 100만 건을 넘겼다. <a href="https://www.appbrain.com/app/idle-apocalypse/com.grumpyrhinogames.idleapocalypse">출시 기록</a> · <a href="https://play.google.com/store/apps/details?hl=en&amp;id=com.grumpyrhinogames.idleapocalypse">구글 플레이</a></p>
+            </div>
+          </div>
         </section>
 
         <section id="y2019">
           <h2>2019년 · AFK 아레나</h2>
+          <figure class="game-shot compact">
+            <a class="enlarge" href="/screenshots/idle-games-by-year/afk-arena.webp" target="_blank" rel="noopener" title="AFK 아레나 화면 크게 보기 (새 탭)">
+              <img src="/screenshots/idle-games-by-year/afk-arena.webp" width="1366" height="1436" loading="lazy" decoding="async" alt="AFK 아레나의 전투 장면과 앞줄 두 명, 뒷줄 세 명을 배치하는 편성 화면이 나란히 보인다.">
+            </a>
+            <figcaption>자동 전투와 5인 영웅 배치 · <a href="https://gosugame.tistory.com/36">게임고수</a> · <a href="https://creativecommons.org/licenses/by/4.0/deed.ko">CC BY 4.0</a> · WebP 변환</figcaption>
+          </figure>
           <p>다섯 자리에 영웅을 세운다. 적을 쓰러뜨리면 다음 전투가 열리고, 자리를 비운 사이에도 성장 재료가 쌓인다. 글로벌 출시는 2019년 4월, 국내 출시는 2020년 2월이다.</p>
           <p>앞줄 한쪽이 너무 일찍 무너진다고 해 보자. 휴대폰을 덮고 내일 모일 재료로 영웅을 키울 수도 있고, 지금 앞줄 두 명의 자리를 바꿔 다시 싸울 수도 있다. 배치를 바꿨더니 아군이 필살기를 쓸 때까지 버텨 준다면 방금 본 패배가 다음 시도의 실마리가 된다.</p>
           <p class="record">2026년 4월 7주년 기준 앱매직이 추정한 앱스토어·구글 플레이 누적 이용자 지출은 15억 달러를 넘었다. <a href="https://www.gamespress.com/AFK-Arena-Awaits-Adventurers">글로벌 출시 발표</a> · <a href="https://www.gamemeca.com/view.php?gid=1615682">국내 출시 기사</a> · <a href="https://www.pocketgamer.biz/afk-arena-celebrates-seventh-anniversary-and-over-15bn-in-lifetime-earnings/">7주년 집계</a></p>
@@ -135,10 +213,19 @@
 
         <section id="y2020">
           <h2>2020년 · IdleOn</h2>
+          <figure class="game-shot paired">
+            <a class="enlarge" href="/screenshots/idle-games-by-year/idleon-hunt.webp" target="_blank" rel="noopener" title="IdleOn 화면 크게 보기 (새 탭)">
+              <img src="/screenshots/idle-games-by-year/idleon-hunt.webp" width="1600" height="900" loading="lazy" decoding="async" alt="두 층에 걸쳐 몬스터를 사냥하는 장면 하단에 자동 전투와 캐릭터 목록 버튼이 있다.">
+            </a>
+            <a class="enlarge" href="/screenshots/idle-games-by-year/idleon.webp" target="_blank" rel="noopener" title="IdleOn 화면 크게 보기 (새 탭)">
+              <img src="/screenshots/idle-games-by-year/idleon.webp" width="960" height="540" loading="lazy" decoding="async" alt="건설 화면의 톱니바퀴 배치판 오른쪽에 캐릭터마다 다른 시간당 작업량과 건설 레벨이 보인다.">
+            </a>
+            <figcaption>사냥과 건설 화면. 건설에 기여하는 작업량은 캐릭터마다 다르다. · <a href="https://store.steampowered.com/app/1476970/IdleOn__The_Idle_RPG/?l=koreana">스팀</a></figcaption>
+          </figure>
           <p>첫 캐릭터로 사냥을 하다가 두 번째 캐릭터를 만든다. 한 명을 광산에 보내고 다른 한 명으로 모험을 계속한다. 그사이 광산에서도 일이 진행된다. 한 계정의 여러 캐릭터가 각자 일하고 재료를 나눠 쓴다.</p>
           <figure class="book-figure">
             <img src="./workshop.webp" width="1672" height="941" loading="lazy" alt="숲에서 통나무를 가져온 나무꾼과 동굴에서 광석을 캐 온 광부가 같은 상자로 모인다.">
-            <figcaption>새 동료를 누구로 키울지는 공용 창고에서 무엇이 먼저 떨어지는지를 보면 안다.</figcaption>
+            <figcaption>AI 삽화 · 새 동료를 누구로 키울지는 공용 창고에서 무엇이 먼저 떨어지는지를 보면 안다.</figcaption>
           </figure>
           <p>가령 다음 장비에 광석과 나무가 모두 필요한데 매번 나무가 모자란다면 세 번째 캐릭터가 맡을 일은 벌써 정해진 셈이다. 《Idle Miner Tycoon》에서 승강기를 들여다보던 시선이 여기서는 내 캐릭터 목록으로 옮겨 간다.</p>
           <p class="record">2020년 11월 구글 플레이에 등장했다. 같은 스토어의 다운로드는 500만 건 이상이다. <a href="https://www.appbrain.com/app/idleon/com.lavaflame.MMO">안드로이드 출시 기록</a> · <a href="https://play.google.com/store/apps/details?hl=en&amp;id=com.lavaflame.MMO">캐릭터별 자동 활동</a></p>
@@ -146,13 +233,29 @@
 
         <section id="y2021">
           <h2>2021년 · 고양이와 스프</h2>
-          <p>당근을 다듬는 고양이가 생기고, 양배추를 손질하는 고양이가 생긴다. 재료를 들고 종종걸음으로 숲을 오가는 사이 솥 앞에서는 국자가 빙글빙글 돈다. 시설을 한 채 지을 때마다 풍경에 새로운 동작이 더해진다.</p>
-          <p>생산량이 두 배가 되면 얼마 안 가 다음 두 배를 바라게 된다. 처음으로 모자를 씌워 준 고양이는 다음 시설을 열고 난 뒤에도 눈으로 찾게 된다. 움직이는 캐릭터에게 옷을 입히는 재미가 오래가는 이유다. 할 일을 다 끝내고도 화면을 조금 더 보고 싶게 만든다.</p>
-          <p class="record">2021년 출시. 네오위즈는 2026년 9월 5주년에 전 세계 누적 다운로드 8,000만 건을 발표했다. <a href="https://www.fnnews.com/news/202609021118457369">5주년 보도</a> · <a href="https://apps.apple.com/kr/iphone/story/id1590454871">앱스토어 에디터의 소개</a></p>
+          <div class="portrait">
+            <figure class="game-shot">
+              <a class="enlarge" href="/screenshots/idle-games-by-year/cats-and-soup.webp" target="_blank" rel="noopener" title="고양이와 스프 화면 크게 보기 (새 탭)">
+                <img src="/screenshots/idle-games-by-year/cats-and-soup.webp" width="810" height="1440" loading="lazy" decoding="async" alt="고양이와 스프에서 모자를 쓴 고양이들이 호박으로 꾸민 숲속 솥과 조리대에서 일하고, 아래에는 판매할 음식이 놓여 있다.">
+              </a>
+              <figcaption>숲속 조리대와 판매를 기다리는 요리 · <a href="https://play.google.com/store/apps/details?hl=ko&amp;id=com.hidea.cat">구글 플레이</a></figcaption>
+            </figure>
+            <div>
+              <p>당근을 다듬는 고양이가 생기고, 양배추를 손질하는 고양이가 생긴다. 재료를 들고 종종걸음으로 숲을 오가는 사이 솥 앞에서는 국자가 빙글빙글 돈다. 시설을 한 채 지을 때마다 풍경에 새로운 동작이 더해진다.</p>
+              <p>생산량이 두 배가 되면 얼마 안 가 다음 두 배를 바라게 된다. 처음으로 모자를 씌워 준 고양이는 다음 시설을 열고 난 뒤에도 눈으로 찾게 된다. 움직이는 캐릭터에게 옷을 입히는 재미가 오래가는 이유다. 할 일을 다 끝내고도 화면을 조금 더 보고 싶게 만든다.</p>
+              <p class="record">2021년 출시. 네오위즈는 2026년 9월 5주년에 전 세계 누적 다운로드 8,000만 건을 발표했다. <a href="https://www.fnnews.com/news/202609021118457369">5주년 보도</a> · <a href="https://apps.apple.com/kr/iphone/story/id1590454871">앱스토어 에디터의 소개</a></p>
+            </div>
+          </div>
         </section>
 
         <section id="y2022">
           <h2>2022년 · 레전드 오브 슬라임</h2>
+          <figure class="game-shot">
+            <a class="enlarge" href="/screenshots/idle-games-by-year/legend-of-slime.webp" target="_blank" rel="noopener" title="레전드 오브 슬라임 화면 크게 보기 (새 탭)">
+              <img src="/screenshots/idle-games-by-year/legend-of-slime.webp" width="1024" height="518" loading="lazy" decoding="async" alt="선택한 동료 다섯 마리와 아래에 보유 중인 동료의 등급과 레벨이 보인다.">
+            </a>
+            <figcaption>새 동료를 활용한 조합. 위쪽 다섯 칸에 선택한 동료가 보인다. · <a href="https://www.talkandroid.com/72468-legend-of-slime-best-builds/">AppQuantum · Talk Android</a></figcaption>
+          </figure>
           <p>슬라임이 숲을 침략한 인간 모험가와 싸운다. 전투가 자동으로 돌아가는 동안 플레이어는 동료와 유물, 스킬을 조합한다. 여기서 재미있는 대목은 공격력이 낮은 새가 강한 동료의 자리를 빼앗는다는 점이다.</p>
           <p>초기 이용자가 공유한 조합을 보면, 새들이 일정 횟수만큼 공격할 때마다 참새 조각상이 달걀 던지기를 발동한다. 여러 마리의 타격이 합산되니 등급이 낮아도 빨리 때리는 새를 기용할 이유가 생긴다. 동료의 가치를 따지려면 그 새가 직접 입힌 피해와 <strong>그 새 덕분에 더 던진 달걀</strong>을 함께 세어야 한다.</p>
           <p class="record">2022년 8월 출시. 2024년 1월 발표 기준 누적 다운로드 2,400만 건을 기록했다. <a href="https://www.etnews.com/20240112000181">전자신문 보도</a> · <a href="https://www.reddit.com/r/LegendofSlime/comments/x8xbmc/skillrelic_question/">당시 이용자의 조합 기록</a></p>
@@ -160,17 +263,39 @@
 
         <section id="y2023">
           <h2>2023년 · 세븐나이츠 키우기</h2>
-          <p>한 편성에 최대 열 명까지 들어간다. 영웅 한 명을 더 넣을 공간이 생겼다고 해 보자. 이미 공격수가 여럿이면 아군 전체의 공격을 돕는 지원가 한 명이 새 공격수보다 큰 몫을 할 수 있다.</p>
-          <p>재료를 얻는 던전마다 보너스를 받는 영웅 유형도 다르다. 어제 보스전에서 뺀 영웅을 오늘은 다시 꺼내 쓴다. 열 자리를 채우고 난 뒤에도 수집한 영웅들을 돌아가며 쓸 구실이 생긴다.</p>
-          <p class="record">2023년 9월 6일 글로벌 출시. 센서타워가 추정한 첫 45일간 세계 이용자 지출은 약 4,000만 달러였다. <a href="https://ch.netmarble.com/Games/Detail?bbs_code=1004&amp;post_seq=4127">넷마블의 편성 설명</a> · <a href="https://sensortower.com/ko/blog/Seven-Knights-Idle-Adventure-achieved-40M-securing-the-second-spot-in-revenue">센서타워 집계</a></p>
+          <div class="portrait">
+            <figure class="game-shot">
+              <a class="enlarge" href="/screenshots/idle-games-by-year/seven-knights.webp" target="_blank" rel="noopener" title="세븐나이츠 키우기 화면 크게 보기 (새 탭)">
+                <img src="/screenshots/idle-games-by-year/seven-knights.webp" width="810" height="1440" loading="lazy" decoding="async" alt="여러 영웅이 숲에서 함께 싸우는 모습과 하단의 영웅 편성 칸, 보스 소환 버튼이 보인다.">
+              </a>
+              <figcaption>전투 중에도 보이는 열 칸의 영웅 편성표 · <a href="https://play.google.com/store/apps/details?gl=kr&amp;hl=ko&amp;id=com.netmarble.skiagb">구글 플레이</a></figcaption>
+            </figure>
+            <div>
+              <p>한 편성에 최대 열 명까지 들어간다. 영웅 한 명을 더 넣을 공간이 생겼다고 해 보자. 이미 공격수가 여럿이면 아군 전체의 공격을 돕는 지원가 한 명이 새 공격수보다 큰 몫을 할 수 있다.</p>
+              <p>재료를 얻는 던전마다 보너스를 받는 영웅 유형도 다르다. 어제 보스전에서 뺀 영웅을 오늘은 다시 꺼내 쓴다. 열 자리를 채우고 난 뒤에도 수집한 영웅들을 돌아가며 쓸 구실이 생긴다.</p>
+              <p class="record">2023년 9월 6일 글로벌 출시. 센서타워가 추정한 첫 45일간 세계 이용자 지출은 약 4,000만 달러였다. <a href="https://ch.netmarble.com/Games/Detail?bbs_code=1004&amp;post_seq=4127">넷마블의 편성 설명</a> · <a href="https://sensortower.com/ko/blog/Seven-Knights-Idle-Adventure-achieved-40M-securing-the-second-spot-in-revenue">센서타워 집계</a></p>
+            </div>
+          </div>
         </section>
 
         <section id="y2024">
           <h2>2024년 · 자주 들여다보는 모험과 천천히 자라는 농장</h2>
           <h3>카피바라 Go!</h3>
+          <figure class="game-shot compact">
+            <a class="enlarge" href="/screenshots/idle-games-by-year/capybara-go.webp" target="_blank" rel="noopener" title="카피바라 Go! 화면 크게 보기 (새 탭)">
+              <img src="/screenshots/idle-games-by-year/capybara-go.webp" width="1000" height="863" loading="lazy" decoding="async" alt="악어를 탄 카피바라가 적과 전투를 벌이는 두 장면 아래에 남은 체력과 모험 일지가 표시된다.">
+            </a>
+            <figcaption>전투 장면 아래에 표시되는 체력과 모험 일지 · <a href="https://m.inven.co.kr/webzine/wznews.php?idx=300805">인벤 개발자 인터뷰</a></figcaption>
+          </figure>
           <p>모험을 떠날 때마다 무작위 사건이 끼어든다. 천사를 만나면 기술을 하나 배우거나 체력을 회복할 수 있다. 체력이 넉넉할 때 반갑던 기술도 다음 전투에서 쓰러질 것 같으면 포기하게 된다. 전투를 알아서 치러 주는 덕분에 다음 선택지가 뜰 때마다 남은 체력에 눈이 간다.</p>
           <p class="record">2024년 10월 23일 국내 출시. 11월 23일까지 한 달간 한국 모바일 게임 다운로드 1위를 기록했다. <a href="https://sensortower.com/ko/blog/the-largest-contributing-market-to-Capybara-Go-revenue-is-Korea">센서타워 집계</a> · <a href="https://capybara-go.game-vault.net/wiki/Skills">기술을 얻는 사건들</a></p>
           <h3>Rusty’s Retirement</h3>
+          <figure class="game-shot">
+            <a class="enlarge" href="/screenshots/idle-games-by-year/rustys-retirement.webp" target="_blank" rel="noopener" title="Rusty’s Retirement 화면 크게 보기 (새 탭)">
+              <img src="/screenshots/idle-games-by-year/rustys-retirement.webp" width="1600" height="900" loading="lazy" decoding="async" alt="윈도우 바탕 화면 아래에 로봇이 오가는 농장과 작물 목록이 가로로 펼쳐져 있다.">
+            </a>
+            <figcaption>모니터 아래쪽에 농장을 띄워 둔 모습 · <a href="https://store.steampowered.com/app/2666510/Rustys_Retirement/?l=koreana">스팀</a></figcaption>
+          </figure>
           <p>모니터 아래쪽에 작은 농장을 띄워 놓고 다른 일을 한다. 로봇이 씨를 뿌리고 물을 주고 수확한다. 수확물로 만든 바이오 연료를 팔아 밭을 넓히고 로봇을 개량한다.</p>
           <p>글을 한 단락 쓸 때마다 수확할 일이 생겨 자꾸 눈길이 간다면 <strong>집중 모드</strong>를 켤 수 있다. 작물이 자라는 속도가 느려진다. 쿠키를 구울 때는 다음 설비를 얼마나 빨리 살 수 있느냐가 중요했다. 이 농장에서는 일하던 사람이 문서 한 장을 마칠 때까지 기다려 주는 것도 장점이다.</p>
           <p class="record">2024년 4월 26일 스팀 출시. 개발자가 같은 해 8월 말 공개한 판매량은 약 33만 장이었다. <a href="https://store.steampowered.com/app/2666510/Rustys_Retirement/">스팀의 집중 모드 설명</a> · <a href="https://newsletter.gamediscover.co/p/how-rustys-retirement-idle-farmed">개발자 인터뷰</a></p>
@@ -179,13 +304,28 @@
         <section id="y2025">
           <h2>2025년 · 어디에서 직접 손을 쓸까</h2>
           <h3>메이플 키우기</h3>
+          <figure class="game-shot">
+            <a class="enlarge" href="/screenshots/idle-games-by-year/maplestory-idle.webp" target="_blank" rel="noopener" title="메이플 키우기 화면 크게 보기 (새 탭)">
+              <img src="/screenshots/idle-games-by-year/maplestory-idle.webp" width="936" height="527" loading="lazy" decoding="async" alt="숲속 사냥터에서 캐릭터가 푸른 스킬을 쓰자 몬스터 위로 피해량이 줄지어 떠오른다.">
+            </a>
+            <figcaption>숲속 사냥터에서 여러 몬스터를 한 번에 공격하는 장면 · <a href="https://peak.nexon.com/post/1813">넥슨 피크 · 준룡서서</a></figcaption>
+          </figure>
           <p>평소 사냥과 성장은 자동으로 흘러간다. 길드전에서는 미리 저장한 설정을 불러오고 무료로 다시 도전할 수 있다. 첫판이 아쉬웠을 때 한 가지만 바꿔 바로 비교할 수 있으니 재도전 한 번이 짧은 실험이 된다.</p>
           <p class="record">2025년 11월 6일 글로벌 출시. 첫 45일간 세계 다운로드 300만 건을 넘겼고, 초기 이용자는 하루 평균 약 7회 접속했다. <a href="https://sensortower.com/ko/blog/maplestory-idle-rpg-surpasses-100-million-in-cumulative-revenue">초기 이용 기록</a> · <a href="https://sensortower.com/ko/blog/state-of-gaming-in-korea-2026-report-KR">길드전 운영 분석</a></p>
           <h3>Cast n Chill</h3>
+          <figure class="game-shot paired">
+            <a class="enlarge" href="/screenshots/idle-games-by-year/cast-n-chill-lake.webp" target="_blank" rel="noopener" title="Cast n Chill 화면 크게 보기 (새 탭)">
+              <img src="/screenshots/idle-games-by-year/cast-n-chill-lake.webp" width="1600" height="900" loading="lazy" decoding="async" alt="달이 뜬 호수의 배에서 낚싯줄을 던지고, 수면 아래로 물고기 떼가 지나간다.">
+            </a>
+            <a class="enlarge" href="/screenshots/idle-games-by-year/cast-n-chill.webp" target="_blank" rel="noopener" title="Cast n Chill 화면 크게 보기 (새 탭)">
+              <img src="/screenshots/idle-games-by-year/cast-n-chill.webp" width="1600" height="900" loading="lazy" decoding="async" alt="물고기 도감 왼쪽에는 블루길 선피시의 기록이, 오른쪽에는 잡은 물고기 여섯 종과 미발견 물고기의 실루엣이 보인다.">
+            </a>
+            <figcaption>달빛 아래의 낚시와 물고기 도감. 아직 잡지 못한 종은 그림자로 남는다. · <a href="https://store.steampowered.com/app/3483740/Cast_n_Chill/?l=koreana">스팀</a></figcaption>
+          </figure>
           <p>자동 낚시를 켜 두거나 직접 낚싯줄을 던지고 감을 수 있다. 출시 직후인 2025년 6월의 1.0.1 패치에는 방향이 정반대인 변경 두 가지가 나란히 적혀 있다. 자동 모드가 낚시터에 맞춰 미끼와 낚싯대를 바꾸게 했다. 그리고 전설 물고기는 자동 모드의 미끼를 물지 않게 했다.</p>
           <figure class="book-figure">
             <img src="./lake.webp" width="1672" height="941" loading="lazy" alt="노을 진 호수의 낚시꾼 아래로 작은 물고기 떼 사이에서 거대한 금빛 물고기가 미끼를 향해 다가온다.">
-            <figcaption>낚싯대를 바꾸는 일은 맡겨도, 도감의 빈칸을 채울 한 마리는 직접 낚고 싶다.</figcaption>
+            <figcaption>AI 삽화 · 낚싯대를 바꾸는 일은 맡겨도, 도감의 빈칸을 채울 한 마리는 직접 낚고 싶다.</figcaption>
           </figure>
           <p>저녁을 먹고 돌아와 보니 도감의 마지막 한 칸이 채워져 있다고 상상해 보자. 완성된 도감은 남지만, 그 한 마리와 씨름한 기억은 생기지 않는다. 이 패치는 전설 물고기가 낚싯줄을 당기는 순간을 플레이어에게 남겨 두었다.</p>
           <p class="record">2025년 6월 16일 스팀 출시. 조회일 기준 영어 리뷰 5,400여 개 가운데 95%가 긍정적이었다. <a href="https://store.steampowered.com/app/3483740/Cast_n_Chill/">스팀 상점</a> · <a href="https://steamdb.info/patchnotes/18987738/">1.0.1 패치 기록</a></p>
@@ -194,10 +334,26 @@
         <section id="y2026">
           <h2>2026년 · 자리를 직접 고르는 전투와 자리가 정해진 마을</h2>
           <h3>스톤에이지 키우기</h3>
-          <p>조련사 여섯 명과 펫 열여덟 마리, 최대 스물네 유닛을 편성한다. 6×6 격자 안에는 2×2 크기의 발판 여섯 개가 있다. 발판에 누구를 태울지 고르고, 발판을 옮겨 전체 대형을 바꾼다.</p>
-          <p>마음에 드는 조합은 그대로 두고 한 묶음만 뒤로 뺄 수 있다. 《AFK 아레나》의 다섯 자리가 스물네 자리로 늘어난 셈인데, 진형을 손볼 때는 여섯 덩어리로 다룬다. 캐릭터가 많아질수록 한 번에 무엇을 움직일 수 있게 해 주느냐가 중요해진다.</p>
-          <p class="record">2026년 3월 3일 글로벌 출시. 4월 공개된 센서타워 집계에서 양대 앱 마켓의 세계 누적 다운로드가 100만 건을 넘었다. <a href="https://ch.netmarble.com/Games/Detail?bbs_code=1004&amp;post_seq=6527">넷마블의 배치 설명</a> · <a href="https://sensortower.com/ko/blog/stoneage-idle-adventure-reaches-15m-in-cumulative-revenue">출시 초기 지표</a></p>
+          <div class="portrait">
+            <figure class="game-shot">
+              <a class="enlarge" href="/screenshots/idle-games-by-year/stoneage-idle.webp" target="_blank" rel="noopener" title="스톤에이지 키우기 화면 크게 보기 (새 탭)">
+                <img src="/screenshots/idle-games-by-year/stoneage-idle.webp" width="1119" height="1440" loading="lazy" decoding="async" alt="해변에서 조련사와 여러 펫이 대형을 이루고 왼쪽의 적들과 맞선다.">
+              </a>
+              <figcaption>조련사와 펫이 대형을 갖추고 전투에 나선 모습 · <a href="https://ch.netmarble.com/Games/Detail?bbs_code=1004&amp;post_seq=6527">넷마블</a></figcaption>
+            </figure>
+            <div>
+              <p>조련사 여섯 명과 펫 열여덟 마리, 최대 스물네 유닛을 편성한다. 6×6 격자 안에는 2×2 크기의 발판 여섯 개가 있다. 발판에 누구를 태울지 고르고, 발판을 옮겨 전체 대형을 바꾼다.</p>
+              <p>마음에 드는 조합은 그대로 두고 한 묶음만 뒤로 뺄 수 있다. 《AFK 아레나》의 다섯 자리가 스물네 자리로 늘어난 셈인데, 진형을 손볼 때는 여섯 덩어리로 다룬다. 캐릭터가 많아질수록 한 번에 무엇을 움직일 수 있게 해 주느냐가 중요해진다.</p>
+              <p class="record">2026년 3월 3일 글로벌 출시. 4월 공개된 센서타워 집계에서 양대 앱 마켓의 세계 누적 다운로드가 100만 건을 넘었다. <a href="https://ch.netmarble.com/Games/Detail?bbs_code=1004&amp;post_seq=6527">넷마블의 배치 설명</a> · <a href="https://sensortower.com/ko/blog/stoneage-idle-adventure-reaches-15m-in-cumulative-revenue">출시 초기 지표</a></p>
+            </div>
+          </div>
           <h3>Hearth and Hamlet</h3>
+          <figure class="game-shot">
+            <a class="enlarge" href="/screenshots/idle-games-by-year/hearth-and-hamlet.webp" target="_blank" rel="noopener" title="Hearth and Hamlet 화면 크게 보기 (새 탭)">
+              <img src="/screenshots/idle-games-by-year/hearth-and-hamlet.webp" width="1600" height="902" loading="lazy" decoding="async" alt="강과 숲 사이 마을의 금광에는 작업자 28명, 사냥터에는 12명이 배정돼 있다.">
+            </a>
+            <figcaption>마을의 금광에 28명, 사냥터에 12명을 배정한 모습 · <a href="https://store.steampowered.com/app/4315040/Hearth_and_Hamlet/?l=koreana">스팀</a></figcaption>
+          </figure>
           <p>모닥불 하나에서 출발해 중세 도시를 완성한다. 사람을 식량과 목재, 석재, 금 생산에 나눠 보내고 어떤 기술을 먼저 연구할지 정한다. 건물이 들어설 자리는 처음부터 정해져 있다.</p>
           <p>퍼블리셔에 따르면 부정적인 리뷰 가운데 상당수는 건물을 직접 배치할 수 있으리라 기대했던 이용자가 썼다. 같은 풍경을 보고도 누구는 도시 설계도를 그리고 싶어 하고, 누구는 그 풍경을 한 채씩 완성하고 싶어 한다. 상점 영상에서 건물이 올라오는 모습과 함께 <strong>그 직전에 플레이어가 무엇을 눌렀는지</strong> 보여 줄 필요가 있다.</p>
           <p class="record">2026년 8월 19일 스팀 출시. 퍼블리셔가 공개한 출시 9일 무렵 판매량은 약 10만 장, 플레이 시간 중앙값은 7시간 20분이었다. <a href="https://store.steampowered.com/app/4315040/Hearth_and_Hamlet/">스팀 상점</a> · <a href="https://newsletter.gamediscover.co/p/hearth-and-hamlets-100k-and-the-rise">퍼블리셔 인터뷰</a></p>
@@ -211,7 +367,7 @@
           <p>돌아온 사람이 반기는 건 저마다 다르다. 한 사람은 풀어 볼 문제를, 한 사람은 구경할 풍경을, 또 한 사람은 자신을 기다려 준 순간을 얻는다.</p>
         </section>
 
-        <p class="image-credit">삽화 세 장은 각 게임의 작동 방식을 설명하기 위해 AI로 만든 상상도다.</p>
+        <p class="image-credit">게임 화면 20장은 각 작품의 플레이 장면을 담은 캡처다. ‘AI 삽화’로 표시한 세 장은 게임의 작동 방식을 설명하기 위해 만든 상상도다.</p>
         <p class="post-back"><a href="/">← 모든 포스트</a></p>
       </article>
     </main>
